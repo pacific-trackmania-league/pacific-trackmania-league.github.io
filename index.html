@@ -7,6 +7,33 @@
 <link rel="icon" href="ptl.svg"><link rel="stylesheet" href="style.css">
 <link rel="preload" href="inter-700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="competition.css"><link rel="stylesheet" href="rivalries.css">
+<style>
+.league-header .account-link{gap:6px;color:#edf3fc;font-size:.875rem;font-weight:600;min-height:36px;padding-inline:4px}
+.account-link .ico{color:var(--mint,var(--brand))}
+.league-header .account-link:hover{color:var(--mint,var(--brand))}
+@media(min-width:901px){
+ .league-header{gap:clamp(12px,calc(4vw - 24px),28px)}
+ .league-header nav{gap:clamp(10px,calc(3vw - 18px),20px)}
+ .header-actions{gap:9px}
+}
+@media(min-width:901px) and (max-width:1350px), (max-width:540px){
+ .header-actions .admin-link{font-size:0;gap:0;justify-content:center;width:34px;padding:0}
+ .header-actions .admin-link .ico{display:block}
+}
+@media(min-width:1121px) and (max-width:1350px){
+ .header-actions #search{min-width:105px}
+ .header-actions kbd{display:none}
+}
+@media(min-width:901px) and (max-width:975px), (max-width:389px){
+ .account-link span{display:none}
+ .league-header .account-link{width:32px;justify-content:center}
+}
+@media(max-width:455px){
+ .league-header{gap:8px}
+ .league-header #nav-toggle{font-size:0;gap:0;justify-content:center;width:32px;height:36px}
+ .league-header #nav-toggle .ico{width:21px;height:21px}
+}
+</style>
 </head><body>
 <header><div class="wrap header-inner league-header">
 <a class="brand" href="#/spring-2027/standings" aria-label="Pacific Amateur Trackmania League home">
@@ -16,9 +43,10 @@
 <nav id="nav" aria-label="League"></nav>
 <div class="header-actions">
 <button id="search" aria-label="Search teams, drivers and coaches"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="10.7" cy="10.7" r="7.5"/><path d="m16.3 16.4 5 5"/></svg><span>Search</span><kbd>/</kbd></button>
+<a class="account-link" href="https://trackmania-national-championship.bluishbud128.chatgpt.site/members?site=west" target="_top" title="ATA account" aria-label="Account"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1a7.5 5 0 0 1 15 0v1"/></svg><span>Account</span></a>
 <a class="admin-link" href="https://pacific-trackmania-league-sim.bluishbud128.chatgpt.site/admin" aria-label="Admin sign-in and panel" title="Admin sign-in and panel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg>Admin</a>
 </div>
-<button id="nav-toggle" aria-controls="nav" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button>
+<button id="nav-toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button>
 </div></header>
 <main class="wrap" id="page"></main>
 <footer class="wrap"><span>Pacific Amateur Trackmania League</span></footer>
