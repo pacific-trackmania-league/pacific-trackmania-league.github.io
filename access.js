@@ -6,13 +6,19 @@
  const auth='ata.api.1',proof='ata.proof',destination='ata.return'
  const hex=bytes=>Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')
  const token=()=>sessionStorage.getItem(auth)
- async function login(){
+ async function login(resume=false){
    if(!app){top.location.href='/signin-with-chatgpt?return_to='+encodeURIComponent(location.pathname+location.search);return}
    const verifier=hex(crypto.getRandomValues(new Uint8Array(32)))
    const challenge=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)))
    sessionStorage.setItem(proof,verifier)
    sessionStorage.setItem(destination,/^#[a-z]+$/i.test(location.hash)?location.hash:'')
    const path='/connect?app='+app+'&challenge='+challenge
+   if(resume){
+     // A first-party visit lets Sites recognize an existing sign-in even
+     // when the browser blocks third-party cookies between the four hosts.
+     location.replace(host+path+'&resume=1')
+     return
+   }
    const link=document.createElement('a')
    link.href=host+path;link.target='_top';link.referrerPolicy='no-referrer';link.click()
  }
@@ -29,20 +35,32 @@
    if(!r.ok||result.error)throw Error(result.error||'Please try again.')
    return result
  }
- async function session(){
-   if(app&&location.hash.startsWith('#connect=')){
+ async function session({resume=false}={}){
+   const callback=app&&location.hash.startsWith('#connect=')
+   const guest=app&&location.hash==='#guest'
+   const cancelled=app&&location.hash==='#cancelled'
+   if(callback||guest||cancelled){
      const code=location.hash.slice(9)
      const verifier=sessionStorage.getItem(proof)
      const dest=sessionStorage.getItem(destination)
      sessionStorage.removeItem(proof);sessionStorage.removeItem(destination)
-     history.replaceState(null,'',location.pathname+(/^#[a-z]+$/i.test(dest||'')?dest:''))
+     const route=/^#[a-z]+$/i.test(dest||'')&&!['#guest','#cancelled'].includes(dest)?dest:''
+     history.replaceState(null,'',location.pathname+route)
+     if(guest||cancelled)return {signedIn:false,cancelled:!!cancelled}
      if(!verifier)throw Error('Open sign-in again in this tab.')
      const r=await call('exchange',{code,verifier})
      sessionStorage.setItem(auth,r.access)
    }
-   if(app&&!token())return {signedIn:false}
-   const info=await call('me')
-   if(!info.signedIn&&app)sessionStorage.removeItem(auth)
+   const info=app&&!token()?{signedIn:false}:await call('me')
+   if(!info.signedIn&&app){
+     sessionStorage.removeItem(auth)
+     // Only resume from an account page. Never interrupt public standings
+     // or retry a callback. An explicit logout invalidates every origin.
+     if(resume&&!callback&&top===window){
+       await login(true)
+       return {redirecting:true}
+     }
+   }
    return info
  }
  async function logout(){

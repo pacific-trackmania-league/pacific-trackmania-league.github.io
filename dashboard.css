@@ -178,6 +178,54 @@ body[data-site=national] .brand .league-emblem{width:118px}
 #app .stack>.between{row-gap:14px}
 @media(max-width:650px){.back-link{font-size:13px}.userbar>.row{gap:6px}.userbar>.row a{padding:7px 9px;font-size:13px;min-height:34px}.tabs{margin-top:13px}.brand .league-emblem{width:35px}.userbar .identity{max-width:100%}}
 
+/* Team shortcuts retain a stable footprint while a follow is being saved. */
+.team-shelf{padding-block:20px 12px}
+.team-shelf h2{display:flex;align-items:center;gap:10px}
+.follow-count{font-size:14px;letter-spacing:0;color:var(--tint);background:var(--light);border-radius:20px;min-width:27px;padding:4px 8px;text-align:center}
+.team-strip{display:flex;gap:10px;align-items:center;overflow-x:auto;overscroll-behavior-x:contain;height:76px;margin:2px -6px 0;padding-inline:6px;scrollbar-width:thin}
+.team-strip p{margin:0}
+.team-chip,.team-chip a,.team-option,.team-option a{display:flex;align-items:center}
+.team-chip{flex:none;border-radius:10px;border:1px solid var(--line);background:#f7f9fc;font-size:14px}
+.team-chip a,.team-option a{gap:10px;color:var(--ink)}
+.team-chip a{padding:9px 13px;border-radius:9px}
+.team-chip a:hover,.team-option a:hover{color:var(--tint)}
+.team-chip button{color:var(--muted);border:0;border-left:1px solid var(--line);background:transparent;font-size:20px;font-weight:400;line-height:1;padding:0;width:38px;min-height:34px;border-radius:0 8px 8px 0}
+.team-chip button:hover{background:var(--light);color:var(--tint)}
+.team-chip .nw-mark,.team-option .nw-mark{flex:none;width:30px;height:30px}
+.team-grid{display:grid;margin-top:16px;column-gap:36px;grid-template-columns:minmax(0,1fr)}
+.team-option{border-top:1px solid var(--line);padding:14px 0;gap:8px;justify-content:space-between}
+.team-option a{min-width:0;overflow-wrap:anywhere}
+.team-option small{font-weight:400}
+.team-option button{flex:none;min-width:90px;min-height:38px}
+.team-option button[aria-busy=true]{opacity:.78}
+@media(min-width:761px){.regional-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:435px){.team-shelf h2{font-size:18px;gap:6px}.team-shelf .between{gap:6px}.team-option a{gap:7px}.team-option .nw-mark{width:26px;height:26px}}
+
+.coach-lineups>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none}
+.coach-lineups>summary::-webkit-details-marker{display:none}
+.coach-lineups>summary>.button{flex:none;color:var(--tint)}
+.coach-lineups>summary:hover>.button{background:var(--light);border-color:var(--tint)}
+.coach-lineups[open]>summary>.button>span:first-child,.coach-lineups:not([open])>summary>.button>span:last-child{display:none}
+.lu-content{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.lu-picker{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.lu-picker label{flex:1 1 345px;font-size:14px}
+.lu-picker small{padding-bottom:10px}
+.lu-field{padding:0;margin:15px 0;border:0;min-width:0}
+.lu-field legend{font-size:14px;font-weight:650;padding:0;margin:0 0 8px}
+.lu-grid{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.lu-driver{display:flex;align-items:center;gap:10px;cursor:pointer;padding:13px 12px;border-radius:8px;border:1px solid var(--line);font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.lu-driver:hover{border-color:var(--tint)}
+.lu-driver:has(:checked){background:var(--light);border-color:var(--tint);color:var(--tint)}
+.lu-driver:has(:disabled){cursor:default}
+.lu-driver input{width:17px;height:17px;flex:none;margin:0;padding:0;accent-color:var(--tint);cursor:inherit}
+.lu-actions p{margin:0;flex:1 1 270px;overflow-wrap:anywhere}
+.lu-history{padding-top:16px;border-top:1px solid var(--line);margin-top:18px;font-size:14px}
+.lu-history summary{font-weight:650;cursor:pointer;color:var(--tint)}
+.lu-content [data-lu-reload]{margin-top:12px}
+@media(max-width:860px){.lu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.coach-lineups>summary,.lu-picker{align-items:start;flex-direction:column;gap:10px}.lu-picker label{width:100%;flex:auto}.lu-picker small{padding-bottom:0}.lu-actions button{width:100%}}
+@media(max-width:400px){.lu-grid{grid-template-columns:minmax(0,1fr)}}
+
 header{background:#101b2e}
 header .bar{width:91%;max-width:1240px;height:76px}
 header .brand{gap:7px;flex-shrink:0;color:white}
