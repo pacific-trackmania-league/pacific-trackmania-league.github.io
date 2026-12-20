@@ -437,6 +437,11 @@ const accountTitle=r=>{
  const team=lookup(r.side,r.team),list=r.role==='driver'?team?.drivers:team?.coaches
  return [roles[r.role],names[r.side],team?.name||r.team,list?.find(p=>p.id===r.person)?.handle||r.person].join(' · ')
 }
+function rememberOption(signingIn=false){
+ if(!ataAccess.app||!ataAccess.remembered)return ''
+ const checked=signingIn?ataAccess.defaultRemember():ataAccess.remembered()
+ return `<div class="remember"><label><input type="checkbox" id="remember" ${checked?'checked':''} aria-describedby="remember-note">Keep me signed in on this browser</label><small id="remember-note">${signingIn?'Only use this on a personal device.':'Applies to this site. Sign out or turn it off to stop automatic sign-in.'}</small></div>`
+}
 function startPage(){
  const href=sites[site]
  const text=hq?'Review results, manage rosters and publish news for <span id="club-count">teams</span> across both leagues.':'Follow <span id="club-count">teams</span>, read team news and see your season stats.'
@@ -451,7 +456,7 @@ function startPage(){
  ['Coaches','Review your drivers, choose a captain and set match lineups.'],
  ['Profile','Set a profile picture, edit your name and request a roster role.']
  ]
- app.innerHTML=`<section class="login"><div class="hero"><div class="eyebrow">${titles[site]}</div><h1>${hq?'ATA headquarters':names[site]+' account'}</h1><p>${text}</p>${button('login','Sign in with ChatGPT','button')}</div>
+ app.innerHTML=`<section class="login"><div class="hero"><div class="eyebrow">${titles[site]}</div><h1>${hq?'ATA headquarters':names[site]+' account'}</h1><p>${text}</p>${rememberOption(true)}${button('login','Sign in with ChatGPT','button')}</div>
  <div class="cols">${cards.map(([title,copy])=>`<div><h3>${title}</h3><p>${copy}</p></div>`).join('')}</div>
  <div class="foot"><p>${hq?'Staff and administrator access requires approval. Use your league site for player and coaching tools.':'Sign in to create a viewer profile. Driver, coach and staff roles require approval.'}</p>${hq?'':`<p><a href="${href}">Back to ${names[site]}</a></p>`}</div></section>`
  if(location.hash==='#cancelled')notice('Sign-in was not completed. Please try again.')
@@ -471,14 +476,14 @@ function picker(form,a={}){
 }
 const desc='<p>Viewer access is immediate. Driver, coach and ATA staff requests go to the super admin for review.</p>'
 function joinPage(){
- app.innerHTML=`<section class="card form" style="max-width:600px;margin:3vh auto"><div class="between"><h1>Create your account</h1>${signOut}</div>${desc}<form class="form" id="join">${nameInput()}${rolePicker({role:'viewer'})}${errorLine}<button class="primary">Create account</button></form></section>`
+ app.innerHTML=`<section class="card form" style="max-width:600px;margin:3vh auto"><div class="between"><h1>Create your account</h1>${signOut}</div>${desc}${rememberOption()}<form class="form" id="join">${nameInput()}${rolePicker({role:'viewer'})}${errorLine}<button class="primary">Create account</button></form></section>`
  picker(q('#join'))
 }
 function profile(){
  const request=me.request
  return `<div class="cols"><section class="card form"><h2>Profile</h2>
  <div class="row"><label class="button">Upload photo<input id="photo" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>${me.avatar?button('removePhoto','Remove photo','link'):''}</div><small>JPEG, PNG or WebP up to 8 MB. Your picture is cropped to a square and visible in your account.</small>
- <form id="profile" class="form">${nameInput()}<div><button class="primary">Save name</button></div></form></section>
+ <form id="profile" class="form">${nameInput()}<div><button class="primary">Save name</button></div></form>${rememberOption()}</section>
  <section class="card form"><div><h2>Account access</h2><p>${e(accountTitle(me))}</p></div>
  ${me.role==='owner'?`<p>Manage roles, review requests and test each account view.</p><div><a class="button primary" href="${sites.ata}#super">Open Super admin</a></div>`:request?`<div class="item"><span class="badge">Pending approval</span><p>${e(accountTitle(request))}</p></div><div>${button('cancelRequest','Withdraw request')}</div>`:`<form class="form" id="request">${rolePicker({role:'driver'},false)}<p>Your existing access stays in place until the new role is approved.</p><div><button class="primary">Request access</button></div></form>`}</section></div>`
 }
@@ -951,6 +956,7 @@ async function start(){
    return
   }
   me=session.member
+  if(session.warning)notice(session.warning)
   try{clubs=(await api('directory')).clubs}
   catch{
    clubs=[]
@@ -1020,7 +1026,7 @@ function launchPreview(a){
 async function act(btn){
  const {action,key}=btn.dataset
  const a=accounts.find(a=>a.id===key)
- if(action==='login')return ataAccess.login()
+ if(action==='login')return ataAccess.login(false,!!q('#remember')?.checked)
  if(action==='logout')return ataAccess.logout()
  if(action==='close')return dlg.close()
  if(action==='go'){page=key;if(page==='review')refreshCounts();return render()}
@@ -1064,6 +1070,16 @@ document.addEventListener('click',ev=>{
 })
 document.addEventListener('change',ev=>{
  const t=ev.target
+ if(t.id==='remember'&&q('[data-action="login"]')===null){
+   const enabled=t.checked
+   if(busy){t.checked=ataAccess.remembered();return}
+   return run(async()=>{
+     try{
+       await ataAccess.setRemember(enabled)
+       notice(enabled?'This browser will keep you signed in.':'Automatic sign-in is off for this site.')
+     }finally{t.checked=ataAccess.remembered()}
+   },t)
+ }
  if(t.id==='photo')return run(()=>photo(t.files[0]))
  if(t.name==='role'||t.name==='club')return picker(t.form,roleData(t.form))
  if(t.name==='site'||t.name==='season'){

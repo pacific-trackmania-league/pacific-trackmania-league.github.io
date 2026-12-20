@@ -226,6 +226,15 @@ body[data-site=national] .brand .league-emblem{width:118px}
 @media(max-width:650px){.coach-lineups>summary,.lu-picker{align-items:start;flex-direction:column;gap:10px}.lu-picker label{width:100%;flex:auto}.lu-picker small{padding-bottom:0}.lu-actions button{width:100%}}
 @media(max-width:400px){.lu-grid{grid-template-columns:minmax(0,1fr)}}
 
+.remember label{display:flex;align-items:center;gap:10px;min-height:28px;font-size:15px;color:var(--ink);font-weight:650;cursor:pointer;line-height:1.4}
+.remember input[type=checkbox]{margin:0;padding:0;flex:none;width:18px;height:18px;accent-color:var(--tint);cursor:pointer}
+.remember small{display:block;margin:3px 0 0 28px;font-size:14px;line-height:1.45}
+.card .remember{padding-top:16px;border-top:1px solid var(--line)}
+.hero .remember{margin:0 0 19px;max-width:400px}
+.hero .remember label{color:white}
+.hero .remember input[type=checkbox]{accent-color:var(--accent)}
+.hero .remember small{color:#deebfb}
+
 header{background:#101b2e}
 header .bar{width:91%;max-width:1240px;height:76px}
 header .brand{gap:7px;flex-shrink:0;color:white}
