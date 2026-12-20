@@ -365,7 +365,7 @@ if(!hq){
  const headerName=({west:'PTL',east:'ETL'})[site]||names[site]
  const label=q('.brand')
  label.setAttribute('aria-label',titles[site]+' home')
- label.innerHTML=`<img class="league-emblem" alt="${headerName}" src="${{west:'ptl.svg',east:'etl.svg',national:'logo.svg'}[site]}"><strong>${site==='national'?'':headerName}</strong><span>${titles[site]}</span>`
+ label.innerHTML="<img src=\"ptl.svg\" alt=\"\" width=\"42\" height=\"40\">\n<svg viewBox=\"0 0 92 30\" aria-label=\"PTL\" role=\"img\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M7 1H31Q37 1 35 8L33 15Q32 20 26 20H12L10 29H0ZM15 8L14 13H24L25 8ZM38 1H68L66 9H56L51 29H41L46 9H36ZM71 1H81L76 21H92L90 29H64Z\"/></svg>"
  document.querySelector('nav').innerHTML=`<a class="back-link" href="${sites[site]}">Back to ${headerName}</a>`
 }
 const option=(v,n,active)=>`<option value="${e(v)}" ${v===active?'selected':''}>${e(n)}</option>`

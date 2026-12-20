@@ -177,3 +177,14 @@ body[data-site=national] .brand .league-emblem{width:118px}
 #app .tabs{scrollbar-width:thin}
 #app .stack>.between{row-gap:14px}
 @media(max-width:650px){.back-link{font-size:13px}.userbar>.row{gap:6px}.userbar>.row a{padding:7px 9px;font-size:13px;min-height:34px}.tabs{margin-top:13px}.brand .league-emblem{width:35px}.userbar .identity{max-width:100%}}
+
+header{background:#101b2e}
+header .bar{width:91%;max-width:1240px;height:76px}
+header .brand{gap:7px;flex-shrink:0;color:white}
+header .brand img{width:45px;height:auto}
+header .brand svg{width:77px;height:auto}
+@media(max-width:1190px){header .bar{width:94%}}
+@media(max-width:900px){header .bar{width:91%;height:62px}header .brand img{width:38px}header .brand svg{width:65px}}
+@media(max-width:708px){header .bar{height:63px}}
+@media(max-width:630px){header .bar{width:92%}}
+@media(max-width:455px){header .brand{gap:5px}header .brand img{width:30px}header .brand svg{width:51px}}
