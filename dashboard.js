@@ -362,10 +362,11 @@ const home=ataAccess.app?location.pathname:'/members?site='+site
 q('.brand').href=sites[site]
 const titles={west:'Pacific Amateur Trackmania League',east:'Eastern Amateur Trackmania League',national:'Trackmania Amateur National Championship',ata:'Amateur Trackmania Association'}
 if(!hq){
+ const headerName=({west:'PTL',east:'ETL'})[site]||names[site]
  const label=q('.brand')
  label.setAttribute('aria-label',titles[site]+' home')
- label.innerHTML=`<img class="league-emblem" alt="${names[site]}" src="${{west:'ptl.svg',east:'etl.svg',national:'logo.svg'}[site]}"><strong>${site==='national'?'':names[site]}</strong><span>${titles[site]}</span>`
- document.querySelector('nav').innerHTML=`<a class="back-link" href="${sites[site]}">Back to ${names[site]}</a>`
+ label.innerHTML=`<img class="league-emblem" alt="${headerName}" src="${{west:'ptl.svg',east:'etl.svg',national:'logo.svg'}[site]}"><strong>${site==='national'?'':headerName}</strong><span>${titles[site]}</span>`
+ document.querySelector('nav').innerHTML=`<a class="back-link" href="${sites[site]}">Back to ${headerName}</a>`
 }
 const option=(v,n,active)=>`<option value="${e(v)}" ${v===active?'selected':''}>${e(n)}</option>`
 const select=(key,label,opts)=>`<label>${label}<select name="${key}" required>${opts}</select></label>`
