@@ -8,30 +8,53 @@
 <link rel="preload" href="inter-700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="competition.css"><link rel="stylesheet" href="rivalries.css">
 <style>
-.league-header .account-link{gap:6px;color:#edf3fc;font-size:.875rem;font-weight:600;min-height:36px;padding-inline:4px}
-.account-link .ico{color:var(--mint,var(--brand))}
-.league-header .account-link:hover{color:var(--mint,var(--brand))}
+:root{--ata-accent:#44e2b7;--ata-wash:#44e2b716}
+header .ata-menu{position:relative;display:flex;align-items:center;flex:none;gap:10px;font-size:.875rem;font-weight:650;white-space:nowrap}
+header .ata-menu [hidden]{display:none!important}
+header .ata-home,header .ata-tab,header .ata-profile{display:flex;align-items:center;justify-content:center;color:#f5f8ff;gap:6px;min-height:38px}
+header .ata-home .ico,header .ata-home:hover,header .ata-tab{color:var(--ata-accent)}
+header .ata-tab{padding-inline:10px;border-radius:8px;background:var(--ata-wash)}
+header .ata-tab:hover,header .ata-tab:focus-visible{color:white;background:#304360}
+header .ata-profile{min-width:36px;border-radius:24px}
+header .ata-face,header .ata-face img{width:32px;height:32px;display:grid;place-items:center;border-radius:50%}
+header .ata-face{line-height:1;outline:1px solid #556781;background:#273a58;letter-spacing:.01em;font-size:.81rem}
+header .ata-face img{object-fit:cover}
+header .ata-profile[aria-expanded=true] .ata-face,header .ata-profile:hover .ata-face{outline:2px solid var(--ata-accent)}
+header .ata-list{position:absolute;top:calc(100% + 9px);right:0;z-index:24;width:min(244px,calc(100vw - 82px));padding:6px;box-shadow:0 12px 30px #020b1f45;background:#101e34;border:1px solid #3b4c64;border-radius:12px;white-space:normal}
+header .ata-user{display:block;padding:9px 10px 12px;margin:0 0 4px;border-bottom:1px solid #35445b;overflow-wrap:anywhere;color:white}
+header .ata-user small{display:block;margin-top:2px;color:#b6c4d8;font-size:.8125rem;font-weight:400}
+header .ata-list a,header .ata-list button{display:flex;align-items:center;width:100%;border-radius:6px;min-height:40px;padding:9px 10px;text-align:left;color:#e0e8f3}
+header .ata-list a:hover,header .ata-list button:hover,header .ata-list :is(a,button):focus-visible{color:white;background:#243956}
+header .ata-list .ata-role{color:var(--ata-accent)}
+header .ata-list .ata-message{display:block;white-space:normal;font-weight:400;color:#ffb3ae;padding:5px 10px}
+
 @media(min-width:901px){
  .league-header{gap:clamp(12px,calc(4vw - 24px),28px)}
  .league-header nav{gap:clamp(10px,calc(3vw - 18px),20px)}
- .header-actions{gap:9px}
-}
-@media(min-width:901px) and (max-width:1350px), (max-width:540px){
- .header-actions .admin-link{font-size:0;gap:0;justify-content:center;width:34px;padding:0}
- .header-actions .admin-link .ico{display:block}
+ .header-actions{gap:10px}
 }
 @media(min-width:1121px) and (max-width:1350px){
  .header-actions #search{min-width:105px}
  .header-actions kbd{display:none}
 }
-@media(min-width:901px) and (max-width:975px), (max-width:389px){
- .account-link span{display:none}
- .league-header .account-link{width:32px;justify-content:center}
+@media(min-width:901px) and (max-width:975px){
+ .league-header nav{gap:9px}
+ header .ata-tab{padding-inline:5px}
+ .league-header .header-actions,.ata-menu{gap:6px}
 }
 @media(max-width:455px){
  .league-header{gap:8px}
  .league-header #nav-toggle{font-size:0;gap:0;justify-content:center;width:32px;height:36px}
  .league-header #nav-toggle .ico{width:21px;height:21px}
+ .league-header .header-actions,header .ata-menu{gap:6px}
+ header .ata-tab{padding-inline:6px}
+ .league-header .brand{gap:5px}
+ .league-header .brand img{width:30px}
+ .league-header .brand svg{width:51px}
+}
+@media(max-width:355px){
+ header .ata-tab{display:none}
+ .league-header{gap:5px}
 }
 </style>
 </head><body>
@@ -43,8 +66,19 @@
 <nav id="nav" aria-label="League"></nav>
 <div class="header-actions">
 <button id="search" aria-label="Search teams, drivers and coaches"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="10.7" cy="10.7" r="7.5"/><path d="m16.3 16.4 5 5"/></svg><span>Search</span><kbd>/</kbd></button>
-<a class="account-link" href="https://trackmania-national-championship.bluishbud128.chatgpt.site/members?site=west" target="_top" title="ATA account" aria-label="Account"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1a7.5 5 0 0 1 15 0v1"/></svg><span>Account</span></a>
-<a class="admin-link" href="https://pacific-trackmania-league-sim.bluishbud128.chatgpt.site/admin" aria-label="Admin sign-in and panel" title="Admin sign-in and panel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg>Admin</a>
+<div class="ata-menu" id="ata-menu">
+<a class="ata-home" href="./account.html" aria-label="Account"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1a7.5 5 0 0 1 15 0v1"/></svg><span>Account</span></a>
+<a class="ata-tab" hidden></a>
+<button type="button" class="ata-profile" aria-label="Account menu" aria-expanded="false" aria-controls="ata-list" hidden><span class="ata-face" aria-hidden="true"></span></button>
+<div id="ata-list" class="ata-list" hidden>
+ <span class="ata-user"><strong></strong><small></small></span>
+ <a class="ata-role" hidden></a>
+ <a href="./account.html#viewer">Following</a>
+ <a href="./account.html#profile">My profile</a>
+ <button type="button">Sign out</button>
+ <span class="ata-message" role="alert" hidden></span>
+</div>
+</div>
 </div>
 <button id="nav-toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button>
 </div></header>
@@ -52,4 +86,131 @@
 <footer class="wrap"><span>Pacific Amateur Trackmania League</span></footer>
 <dialog id="modal" aria-labelledby="modal-title"></dialog>
 
+
+<script src="access.js"></script>
+<script>
+;(()=>{
+ 'use strict'
+ const league='west'
+ const hq='https://amateur-trackmania-association.github.io/'
+ const region={west:'https://pacific-trackmania-league.github.io/',east:'https://eastern-trackmania-league.github.io/'}
+ const menu=document.querySelector('#ata-menu'),query=sel=>menu.querySelector(sel)
+ const guest=query('.ata-home'),toggle=query('.ata-profile'),face=query('.ata-face'),list=query('.ata-list')
+ const quick=query('.ata-tab'),roleLink=query('.ata-role'),out=query('button.ata-profile + .ata-list button'),error=query('.ata-message')
+ const access=window.ataAccess
+ let serial=0,portrait=''
+
+ // The legacy results loader inserts an off-site fallback on network errors.
+ // Keep visitors in this league and preserve their selected season on retry.
+ const fallback=new MutationObserver(entries=>{
+   for(const entry of entries)for(const node of entry.addedNodes){
+     if(node.matches?.('a')&&node.textContent==='Open the league on the original site'){
+       const message=document.createElement('p'),retry=document.createElement('button')
+       message.className='wrap'
+       message.style.paddingBlock='2rem'
+       retry.textContent='Try again'
+       retry.style.textDecoration='underline'
+       retry.onclick=()=>location.reload()
+       message.append('The league results could not be loaded. ',retry)
+       document.querySelector('#page').replaceChildren(message)
+       node.remove()
+       fallback.disconnect()
+     }
+   }
+   if(document.querySelector('#page').childElementCount)fallback.disconnect()
+ })
+ fallback.observe(document.body,{childList:true})
+
+ function expand(open){
+   if(open&&document.getElementById('nav-toggle')?.getAttribute('aria-expanded')==='true')document.getElementById('nav-toggle').click()
+   list.hidden=!open
+   toggle.setAttribute('aria-expanded',String(open))
+ }
+ toggle.addEventListener('click',()=>expand(list.hidden))
+ document.addEventListener('click',ev=>{if(!menu.contains(ev.target))expand(false)})
+ document.addEventListener('focusin',ev=>{if(!menu.contains(ev.target))expand(false)})
+ menu.addEventListener('keydown',ev=>{
+   if(ev.key==='Escape'&&!list.hidden){expand(false);toggle.focus()}
+   else if(ev.key==='ArrowDown'&&ev.target===toggle){ev.preventDefault();expand(true);list.querySelector('a:not([hidden])').focus()}
+ })
+ function reset(){
+   expand(false)
+   guest.hidden=false
+   quick.hidden=true
+   toggle.hidden=true
+   roleLink.hidden=true
+   error.hidden=true
+   face.textContent=''
+   query('.ata-user strong').textContent=''
+   query('.ata-user small').textContent=''
+   toggle.setAttribute('aria-label','Account menu')
+   if(portrait){URL.revokeObjectURL(portrait);portrait=''}
+ }
+ async function session(){
+   const seq=++serial
+   reset()
+   let state
+   try{state=await access.session()}catch{return}
+   if(seq!==serial||!state?.signedIn||!state.member)return
+   const {name,role,side,avatar}=state.member
+   const title={owner:'Super admin',staff:'ATA staff',driver:'Driver',coach:'Coach',viewer:'Viewer'}[role]||'Member'
+   guest.hidden=true
+   toggle.hidden=false
+   toggle.setAttribute('aria-label','Account menu for '+name)
+   query('.ata-user strong').textContent=name
+   query('.ata-user small').textContent=title
+   face.textContent=Array.from(name.trim()).slice(0,2).join('').toUpperCase()
+   let label='Following',url='./account.html#viewer'
+   if(role==='owner'||role==='staff'){
+     label='ATA HQ'
+     url=hq
+   }else if((role==='driver'||role==='coach')&&Object.hasOwn(region,side)){
+     const section=role==='driver'?'Competitor':'Coaches'
+     if(league===side||league==='national'){
+       label=section
+       url='./account.html#stats'
+     }else{
+       roleLink.textContent=(side==='west'?'PaTL':'EaTL')+' · '+section
+       roleLink.href=region[side]+'account.html#stats'
+       roleLink.hidden=false
+     }
+   }
+   quick.textContent=label
+   quick.href=url
+   quick.hidden=false
+   if(label!=='Following'){
+     roleLink.textContent=label
+     roleLink.href=url
+     roleLink.hidden=false
+   }
+   if(avatar){
+     try{
+       const src=await access.photo()
+       if(!src)return
+       if(seq!==serial){URL.revokeObjectURL(src);return}
+       portrait=src
+       const img=new Image(32,32)
+       img.alt=''
+       img.onload=()=>{if(seq===serial)face.replaceChildren(img)}
+       img.src=src
+     }catch{}
+   }
+ }
+ out.onclick=async()=>{
+   out.disabled=true
+   error.hidden=true
+   try{
+     await access.logout()
+     ++serial
+     reset()
+   }catch{
+     error.hidden=false
+     error.textContent='Unable to sign out. Please try again.'
+   }finally{out.disabled=false}
+ }
+ window.addEventListener('pageshow',event=>{if(event.persisted)session()})
+ window.addEventListener('pagehide',()=>{++serial;reset()})
+ session()
+})()
+</script>
 <script src="load.js"></script></body></html>
