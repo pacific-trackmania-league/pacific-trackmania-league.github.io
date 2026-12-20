@@ -1,0 +1,427 @@
+/* Championship scoreboards */
+.finals-row{display:grid;gap:20px;margin-bottom:20px}
+.finals-row.twins{grid-template-columns:repeat(2,minmax(0,1fr))}
+.decider{container-type:inline-size;min-width:0}
+.decider-card{
+ display:block;position:relative;width:100%;border-radius:var(--radius);
+ overflow:hidden;background:white;border:1px solid #dbe2ea;isolation:isolate;
+ box-shadow:0 2px 5px #14203507;transition:box-shadow .16s
+}
+.decider-card:hover{box-shadow:0 0 0 2px #08766090,0 3px 10px #1420350d}
+.decider .banner{height:54px;font-size:1.125rem;font-weight:bold;letter-spacing:-.03em;padding:0 21px}
+.decider .banner:before{right:0}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:900px;margin:auto;padding:19px 10px}
+.contender,.decider-middle{display:flex;flex-direction:column;align-items:center}
+.decider-middle{gap:5px}
+.crest{display:grid;place-items:center}
+.crest .team-mark{width:47px;height:47px}
+.side-name{font-size:1rem;letter-spacing:-.025em;margin-top:6px;line-height:1.3}
+.side-name small{font-weight:400;color:var(--muted);font-size:.79em}
+.victor{font-weight:700;color:var(--teal)}
+.decider-score{display:flex;align-items:center;justify-content:center;gap:.28em;font-size:2.05rem;line-height:1;letter-spacing:-.045em}
+.decider-score span{font-size:.8em;color:#97a6b6;font-weight:400}
+.board-foot,.award-line,.cup-result{display:flex;align-items:center}
+.board-foot,.award-line{border-top:1px solid var(--line);font-size:.865rem;background:white;color:var(--muted);gap:7px}
+.board-foot{min-height:46px;padding:8px 21px;justify-content:space-between}
+.board-foot strong{color:var(--teal)}
+.decider-card:hover .board-foot strong{text-decoration:underline;text-underline-offset:3px}
+.cup-result{gap:9px;color:#ffdc8b;font-weight:700}
+.award-line{justify-content:center;background:#f6f9fb;font-size:.82rem;min-height:39px}
+.award-line strong{color:var(--teal)}
+.award-line .ico{width:16px;color:var(--teal)}
+.round-type{font-size:.87rem;color:var(--muted)}
+.major .decider-card{
+ background:radial-gradient(ellipse at 50% 0,#263e5c,transparent 66%),#101b2e;
+ color:#fff;border:none
+}
+.major .decider-card:before{
+ content:'';position:absolute;inset:0 -12%;z-index:-1;
+ background:conic-gradient(from 90deg,#ffffff0d 25%,transparent 25% 50%,#ffffff0d 50% 75%,transparent 75%) 0 0/64px 64px;
+ transform:skewX(-21deg);mask-image:linear-gradient(90deg,#000 12%,transparent 37% 63%,#000 88%)
+}
+.major .duel{grid-template-columns:1fr minmax(22%,max-content) 1fr;padding:23px 10px}
+.major .victor,.major .grand-label,.major .award-line strong,.major .award-line .ico{color:#ffdc8b}
+.major .side-name small{color:#bac8d9}
+.major .crest{width:76px;height:76px;border-radius:50%;background:white;box-shadow:0 0 0 3px #ffffff26}
+.major .victor .crest{box-shadow:0 0 0 3px #17263e,0 0 0 5px #f1c66b}
+.major .crest .team-mark{width:72%;height:72%}
+.major .side-name{margin-top:14px;font-size:1.31rem;font-weight:700}
+.major .decider-score{font-size:3.1rem}
+.cup-art{width:91px;height:auto}
+.grand-label{font-size:.82rem;letter-spacing:.13em;text-transform:uppercase}
+.big-date{color:#d5dfec;font-size:.865rem;margin-top:4px}
+.major :is(.board-foot,.award-line){color:#e1e8f2;background:#09132378;border-top-color:#ffffff21}
+.major .board-foot{min-height:49px;padding-inline:25px}
+.major .board-foot strong{color:white}
+/* Compact scoreboards use the space between rounds of the playoff bracket. */
+.bracket-pending{border:1px dashed #cdd6df;border-radius:10px;background:#f8fafc;color:var(--muted);padding:28px 12px;text-align:center;font-size:.9rem}
+.tree-card .decider-card{border-radius:11px}
+.tree-card .banner{height:42px;padding:0 13px;font-size:.93rem}
+.tree-card .duel{grid-template-columns:1fr auto 1fr;padding:16px 4px}
+.tree-card .side-name{font-size:.875rem}
+.tree-card .decider-score{font-size:1.68rem;gap:.2em}
+.tree-card .crest .team-mark{width:39px;height:39px}
+.tree-card.major .duel{padding:26px 4px}
+.tree-card.major .crest{width:53px;height:53px}
+.tree-card.major .cup-art{width:70px}
+.tree-card.major .decider-middle{gap:9px}
+.tree-card.major .decider-score{font-size:2.15rem}
+.tree-card.major .award-line{min-height:45px}
+@media(min-width:901px){
+ .bracket{--space:clamp(30px,4vw,70px);grid-template-columns:.94fr 1.04fr 1.04fr;padding:28px clamp(18px,2vw,32px) 22px}
+ .round{min-width:0}
+ .round-games{display:grid;grid-auto-rows:1fr;align-items:center;gap:0;height:612px;padding-top:12px;justify-content:stretch}
+}
+@media(max-width:900px){
+ .conference-stage .round-games{gap:16px}
+ .tree-card.major .duel{max-width:490px}
+}
+@media(max-width:760px){.finals-row.twins{grid-template-columns:1fr}}
+@container (max-width:555px){
+ .schedule-card .duel{padding-inline:3px}
+ .schedule-card.major .duel{grid-template-columns:1fr auto 1fr;padding:20px 3px 49px}
+ .major .big-date{position:absolute;bottom:59px;left:0;right:0;font-size:.78rem}
+ .schedule-card.major .crest{width:55px;height:55px}
+ .schedule-card.major .side-name{font-size:.96rem}
+ .schedule-card.major .decider-score{font-size:2.15rem}
+ .grand-label{font-size:.7rem;letter-spacing:.09em}
+ .cup-art{width:69px}
+ .schedule-card .board-foot,.schedule-card.major .board-foot{padding:8px 13px;min-height:44px;font-size:.79rem}
+ .schedule-card .side-name{font-size:.92rem}
+ .schedule-card .decider-score{font-size:1.76rem;gap:.25em}
+ .schedule-card .banner{font-size:1.025rem;padding-inline:15px;height:45px}
+}
+@container (max-width:375px){
+ .decider .banner:before{right:-35px;mask-image:linear-gradient(90deg,transparent 12%,black 62%)}
+ .schedule-card .side-name,.schedule-card.major .side-name{font-size:.84rem}
+ .schedule-card .board-foot,.schedule-card.major .board-foot{font-size:.74rem;padding-inline:10px}
+ .cup-result{gap:5px}
+ .cup-result .ico{width:16px}
+ .tree-card .side-name{font-size:.81rem}
+}
+@container (max-width:319px){
+ .tree-card .banner{font-size:.82rem;padding-left:10px}
+ .tree-card .banner:before{right:-55px}
+ .tree-card .side-name small{display:block}
+ .tree-card .side-name,.tree-card.major .side-name{font-size:.78rem;margin-top:6px}
+ .tree-card .award-line{font-size:.75rem;gap:5px}
+ .tree-card .decider-score,.tree-card.major .decider-score{font-size:1.55rem}
+ .tree-card .cup-art{width:52px}
+ .schedule-card .board-foot,.schedule-card.major .board-foot{font-size:.71rem}
+ .cup-result .ico{display:none}
+}
+
+/* Captains and four-driver rosters */
+.captain-mark{display:inline-grid;place-items:center;vertical-align:middle;background:#087660;color:white;font-size:.69rem;line-height:1;letter-spacing:0;font-weight:700;height:17px;width:17px;border-radius:4px;flex-shrink:0}
+a .captain-mark,.career-club .captain-mark{margin-left:6px;vertical-align:1px}
+.captain-key,.career-club{display:flex;align-items:center}
+.captain-key{gap:7px;font-size:.9rem;color:var(--muted)}
+.team-line{padding-block:17px}
+.lineup{display:grid;grid-template-columns:repeat(2,minmax(88px,1fr));gap:5px}
+.lineup a{white-space:nowrap;padding:6px 10px}
+.number-table .driver small{display:block;font-size:.8rem;margin:0}
+.note .captain-mark{margin-right:3px;vertical-align:0}
+@media(min-width:901px) and (max-width:1000px){
+ .header-inner{gap:24px}
+ nav{gap:21px}
+ .lineup{grid-template-columns:repeat(2,minmax(78px,1fr))}
+ .lineup a{font-size:.81rem;padding-inline:6px}
+}
+@media(min-width:709px) and (max-width:900px){
+ nav{gap:0;justify-content:space-between}
+ .lineup{grid-template-columns:repeat(4,minmax(83px,1fr))}
+}
+@media(max-width:630px){
+ .captain-key{position:absolute;bottom:53px;right:0;white-space:nowrap;font-size:.76rem;gap:5px}
+ .captain-key .captain-mark{height:14px;width:14px;font-size:.63rem}
+ .team-line{padding-inline:14px;gap:9px}
+ .team-line .club{gap:7px;font-size:.98rem}
+ .team-line .team-mark{width:26px;height:26px}
+ .location{padding-left:33px;font-size:.8rem}
+ .lineup{grid-template-columns:repeat(2,minmax(68px,1fr))}
+ .lineup a{font-size:.81rem;padding:6px}
+ .lineup .captain-mark{margin-left:4px;height:15px;width:15px;font-size:.61rem}
+ .finals-row{gap:14px;margin-bottom:14px}
+}
+@media(max-width:390px){
+ .captain-key{display:none}
+ .lineup{width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .lineup a{font-size:.75rem;text-align:center;padding:6px 1px}
+ .team-line{padding-block:13px}
+ .team-line>div:first-child{display:flex;justify-content:space-between;width:100%;align-items:center}
+ .team-line .location{padding:0}
+}
+
+/* Our League */
+.mission{display:grid;grid-template-columns:1.8fr 1fr;gap:5%;align-items:center;padding:30px 34px}
+.mission h2{font-size:1.6rem}
+.mission p,.rules-list p,.region p{color:var(--muted);line-height:1.6}
+.mission p{margin-top:10px}
+.mission h2+p{font-size:1.15rem;color:var(--ink);line-height:1.5}
+.season-facts{border-left:1px solid var(--line);padding:6px 0 6px 13%}
+.season-facts p{font-size:.92rem;margin-top:4px}
+.season-facts h3{font-size:1.22rem}
+.season-facts .stats{display:flex;justify-content:space-between;gap:12px;margin-top:22px;max-width:315px}
+.season-facts .stats dt{margin-bottom:4px}
+.season-facts .stats dd{color:var(--teal);font-size:1.46rem}
+.league-link{font-size:.91rem;color:var(--teal);font-weight:600}
+.league-link:hover{text-decoration:underline;text-underline-offset:3px}
+.region p{font-size:.93rem;margin:18px 24px 10px}
+.region-teams{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:0 24px 16px}
+.region-teams a{font-size:.94rem;padding:11px 0;gap:11px;width:100%}
+.region-teams a:nth-child(n+3){border-top:1px solid var(--line)}
+.region-teams .team-mark{width:28px;height:28px}
+.rules-list{display:grid;grid-template-columns:repeat(3,1fr);padding:28px 0}
+.rules-list section{display:flex;flex-direction:column;padding:0 28px}
+.rules-list section+section{border-left:1px solid var(--line)}
+.rules-list p{margin:12px 0 16px;font-size:.93rem}
+.rules-list a{margin-top:auto;width:fit-content}
+@media(max-width:970px){
+ .mission{padding:24px;grid-template-columns:1.5fr 1fr}
+ .rules-list section{padding-inline:20px}
+}
+@media(max-width:765px){
+ .mission,.rules-list{display:block;padding:21px}
+ .mission h2{font-size:1.3rem}
+ .mission h2+p{font-size:1.05rem}
+ .mission p{font-size:.93rem}
+ .season-facts,.rules-list section+section{margin-top:20px;padding:20px 0 0;border:0;border-top:1px solid var(--line)}
+ .season-facts h3{font-size:1.1rem}
+ .season-facts .stats{margin-top:14px}
+ .season-facts .stats dd{font-size:1.25rem}
+ .rules-list section{padding:0}
+ .region p{margin:16px 16px 9px;font-size:.87rem}
+ .region-teams{padding:0 16px 10px;gap:0 13px}
+ .region-teams a{font-size:.865rem;gap:7px}
+ .region-teams .team-mark{width:23px;height:23px}
+ .section-title:has(.league-link){flex-wrap:wrap;gap:8px}
+ .league-link{font-size:.87rem}
+}
+
+/* Fixtures that have not been raced yet. */
+.schedule-span,.preseason-line{display:flex;align-items:center;color:#4c5e74;font-size:.91rem;gap:8px}
+.schedule-span{margin-left:auto}
+.schedule-span .ico{width:17px;height:17px}
+.preseason-line{margin-bottom:19px;justify-content:space-between;flex-wrap:wrap}
+.preseason-table :is(th,td){text-align:center}
+.preseason-table :is(th,td):first-child{text-align:left;padding-left:22px;width:37%}
+.preseason-table :is(th,td):last-child{text-align:right;padding-right:22px}
+.preseason-table tbody tr{cursor:pointer}
+.preseason-table tbody tr:hover td{background:#f7fafb}
+.opener-link{color:#126953;font-size:.89rem;font-weight:600;padding:10px 0}
+.opener-link:hover{text-decoration:underline;text-underline-offset:3px}
+.postseason-wait{padding:27px 30px}
+.postseason-wait p{color:var(--muted);margin:6px 0 14px}
+.scheduled .score,.preview-score b{color:#617086;font-weight:600;font-size:.92rem}
+.scheduled .opponent{font-weight:600}
+.scheduled:hover .view-match{text-decoration:underline;text-underline-offset:3px}
+.preview-score b{font-size:1.05rem}
+.preview-rosters>div{width:38%}
+.preview-rosters .driver{margin:0 auto}
+.preview-format{font-size:.9rem;text-align:center;color:#516074;margin:6px auto}
+@media(max-width:1050px){
+ .preseason-table :is(th,td):first-child{padding-left:13px}
+ .preseason-table :is(th,td):last-child{padding-right:13px}
+ .preseason-table .club{gap:7px}
+ .preseason-table .team-mark{width:26px;height:26px}
+}
+@media(max-width:900px){
+ .schedule-span{flex-basis:100%;font-size:.86rem;margin-top:3px}
+}
+@media(max-width:540px){
+ .postseason-wait{padding:18px}
+ .preseason-line{font-size:.85rem;gap:6px 12px}
+ .preseason-line .league-link{font-size:.85rem}
+ .preseason-table{font-size:.85rem}
+ .preseason-table .team-mark{width:22px;height:22px}
+ .preseason-table :is(th,td){padding:0 4px;height:51px}
+ .preseason-table th{font-size:.68rem;height:38px}
+ .preseason-table :is(th,td):first-child{padding-left:9px}
+ .preseason-table :is(th,td):last-child{padding-right:9px}
+ .opener-link{font-size:.78rem;white-space:normal;text-align:right}
+ .preview-rosters .driver{font-size:.86rem}
+ .preview-format{font-size:.84rem}
+ .preview-score b{min-width:12%}
+ .schedule-span{font-size:.82rem}
+}
+@media(max-width:380px){
+ .preseason-table :is(th,td):nth-child(4){display:none}
+ .preseason-table .club{font-size:.79rem;gap:4px}
+ .opener-link{font-size:.745rem}
+}
+.directory-tabs{display:flex;gap:24px;border-bottom:1px solid #d0d9e2;margin:0 0 20px}
+.directory-tabs a{padding:0 0 10px;font-size:.94rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}
+.directory-tabs a[aria-current],.directory-tabs a:hover{color:var(--teal);border-color:var(--green)}
+.coach-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px;overflow-wrap:anywhere;font-size:.91rem}
+.coach-line>span:first-child{color:var(--teal);font-size:.81rem;font-weight:600;margin-right:5px}
+.coach-tag,.coach-entry small{color:var(--muted)}
+.team-line .coach-line{flex:0 0 100%;border-top:1px solid #edf0f4;padding-top:9px;font-size:.86rem}
+.roster-panel .coach-line{padding:16px 24px;border-bottom:1px solid var(--line);font-size:1rem}
+.identity .coach-line{margin-top:6px}
+.coach-entry{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px}
+.coach-entry+.coach-entry{border-top:1px solid var(--line)}
+.coach-entry:hover{background:#f7fafb}
+.coach-entry>*{min-width:0;overflow-wrap:anywhere}
+.coach-entry>div{text-align:right}
+.coach-entry>div a{display:block;font-size:.92rem}
+.coach-entry>div a+a{margin-top:10px}
+.coach-entry>div span{color:var(--muted);margin-left:4px;font-size:.84rem}
+.coach-entry small{display:block;font-size:.78rem}
+.team-staff{flex:0 0 100%;min-width:0}
+.team-line .coach-line+.coach-line{margin-top:8px}
+.coach-line:hover strong,.coach-entry a:hover strong,.coach-history a:hover{text-decoration:underline}
+.staff-arrow{margin-left:auto;color:var(--teal);font-size:1.15rem;line-height:1}
+.identity .team-staff{margin-top:8px}
+.identity .staff-arrow{display:none}
+.coach-history .selected-stint{background:#f0faf7}
+.coach-history td:first-child a{font-weight:600}
+.coach-profile{flex-wrap:wrap}
+.coach-profile .identity{overflow-wrap:anywhere}
+.season-count{color:var(--muted);font-size:.9rem}
+@media(max-width:1010px){
+ .coach-history :is(td,th){padding-inline:8px;font-size:.84rem}
+ .coach-history :is(td,th):first-child{padding-left:12px}
+ .coach-history :is(td,th):last-child{padding-right:12px}
+}
+@media(max-width:820px){
+ .coach-history thead{display:none}
+ .coach-history tbody{display:block}
+ .coach-history tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:14px 16px}
+ .coach-history tr+tr{border-top:1px solid var(--line)}
+ .coach-history tr td:nth-child(n){display:block;padding:0;border:none;height:auto;text-align:left;white-space:normal;overflow-wrap:anywhere}
+ .coach-history td:nth-child(2){grid-row:1;grid-column:1/3}
+ .coach-history td:first-child{grid-row:1;grid-column:3}
+ .coach-history td:nth-child(3){grid-column:1/3;color:var(--muted)}
+ .coach-history td:last-child{grid-row:2;grid-column:3}
+ .coach-history td:nth-child(4):before{content:'Regular'}
+ .coach-history td:nth-child(5):before{content:'Playoffs'}
+ .coach-history td:nth-child(6):before{content:'Win rate'}
+ .coach-history td:nth-child(n+4):not(:last-child):before{display:block;color:var(--muted);font-size:.75rem;margin-top:5px}
+}
+@media(max-width:630px){
+ .roster-panel .coach-line,.coach-entry{padding:13px 14px;font-size:.9rem}
+ .coach-entry .club{gap:6px;font-size:.9rem}
+ .coach-entry .team-mark{width:25px;height:25px}
+ .directory-tabs{margin:6px 0 16px}
+ .coach-line>span:first-child{font-size:.78rem}
+}
+
+.staff-action{color:var(--teal);font-weight:600}
+.moves .move-role{display:block;font-size:.79rem;color:var(--muted);margin-top:2px}
+.moves .staff-move td{padding-block:11px}
+.coach-event{display:flex;align-items:baseline;gap:26px;padding:16px 24px;font-size:.94rem}
+.coach-event+.coach-event{border-top:1px solid var(--line)}
+.coach-event>a{color:var(--teal);font-weight:600;flex:0 0 114px;font-size:.875rem}
+.coach-event .club{display:inline-flex;vertical-align:middle;gap:6px;line-height:1.4}
+.coach-event .team-mark{width:22px;height:22px}
+.coach-event>a:hover,.moves .driver:hover{text-decoration:underline}
+@media(max-width:900px){
+ .moves .driver small{display:block;margin:0;font-size:.78rem}
+ .moves :is(td,th){padding-inline:8px}
+}
+@media(max-width:630px){
+ .coach-event{display:block;padding:14px 16px;font-size:.88rem;line-height:1.85}
+ .coach-event>a{display:block;margin-bottom:3px;font-size:.8rem}
+ .coach-event .team-mark{width:18px;height:18px}
+}
+@media(max-width:535px){
+ .moves .staff-move td:nth-child(n){padding:0;white-space:normal;overflow-wrap:anywhere}
+ .moves .staff-move .club{white-space:normal}
+ .moves .staff-move td:nth-child(3) small{display:inline;margin-left:8px}
+ .moves .move-role{font-size:.74rem}
+}
+.map-row,.map-game{display:grid;align-items:center;gap:14px;padding:15px 24px;text-align:left;width:100%;font-size:.94rem}
+.map-row{grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr)) 12px}
+.map-row strong,.map-side span{overflow-wrap:anywhere}
+.map-columns{color:var(--muted);background:#fafbfd;font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.map-row+.map-row,.map-game+.map-game{border-top:1px solid var(--line)}
+.map-row:hover:not(.map-columns),.map-game:hover{background:#f4faf9}
+.map-row i,.map-series i{font-size:1.25rem;color:var(--teal);font-style:normal}
+.map-row>*:not(:first-child){text-align:center}
+.map-game{grid-template-columns:1fr 3fr 1fr}
+.map-meta,.map-series{color:var(--muted);font-size:.88rem}
+.map-meta small{display:block;margin-top:2px}
+.map-series{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.map-pair{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:16px}
+.map-pair b{min-width:74px;text-align:center;font-size:1.1rem}
+.map-side{display:flex;align-items:center;gap:10px}
+.map-side:first-child{flex-direction:row-reverse;text-align:right}
+.map-winner{font-weight:700;color:var(--teal)}
+@media(min-width:901px) and (max-width:1300px){
+ .league-header{gap:clamp(12px,calc(9vw - 70px),40px)}
+ .league-header nav{gap:clamp(11px,calc(3.2vw - 17px),23px)}
+ .league-header nav a{font-size:.9rem}
+ .header-actions #search{min-width:105px}
+ .header-actions kbd{display:none}
+}
+@media(min-width:901px) and (max-width:1050px){.header-actions #search{min-width:auto}}
+@media(max-width:820px){
+ .map-game{grid-template-columns:1fr auto;gap:8px}
+ .map-pair{grid-row:2;grid-column:1/-1}
+ .map-meta small{display:inline;font-size:inherit}
+ .map-meta small:before{content:' · '}
+ .map-row{grid-template-columns:minmax(0,2fr) 1fr 1fr 12px}
+ .map-row>:nth-child(2),.map-row>:nth-child(3){display:none}
+}
+@media(max-width:560px){
+ .map-row,.map-game{padding:12px;gap:6px;font-size:.84rem}
+ .map-columns{font-size:.67rem}
+ .map-pair{gap:6px}
+ .map-pair b{font-size:.92rem;min-width:58px}
+ .map-side{flex-direction:column!important;gap:5px;text-align:center!important}
+ .map-series,.map-meta{font-size:.75rem;gap:4px}
+ .map-side .team-mark{width:26px;height:26px}
+ .map-row{grid-template-columns:1.65fr .9fr 1fr 10px}
+}
+
+/* Match both conference panels, including when stacked on small screens. */
+.team-directory{grid-auto-rows:1fr}
+.team-directory>.panel{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-auto-rows:1fr}
+.team-directory .team-line{align-content:flex-start}
+
+/* A shared national championship link, alongside the regional tabs. */
+.league-header .tnc-tab{gap:6px;color:#f6d591;font-weight:700}
+.league-header .tnc-tab:hover,.league-header .tnc-tab:focus-visible{color:#fff1cc}
+.tnc-tab img,.nationals img{display:block;flex-shrink:0}
+.career-honors{display:flex;align-items:center;flex-wrap:wrap;gap:13px 28px;padding:19px 3px 2px}
+.career-honors .title-list{padding:0;gap:8px 16px}
+.career-honors .title-list>div{gap:8px 15px}
+.career-honors .title-list>div:empty{display:none}
+.career-honors .title-list b{white-space:nowrap}
+.career-honors .title-list .ico{color:var(--accent,var(--teal));width:21px;height:21px}
+.career-honors .nationals a{color:#86550a}
+.career-honors .nationals img{filter:drop-shadow(0 1px 0 #82542152)}
+@media(min-width:901px){
+ .league-header{gap:clamp(15px,calc(12vw - 103px),46px)}
+ .league-header nav{gap:clamp(11px,calc(4.5vw - 31px),30px)}
+}
+@media(min-width:901px) and (max-width:1240px){
+ .league-header{gap:clamp(12px,calc(8vw - 62px),29px)}
+ .league-header nav{gap:clamp(10px,calc(4vw - 27px),21px)}
+ .league-header nav a{font-size:.88rem}
+}
+@media(min-width:901px) and (max-width:1120px){
+ .league-header .header-actions #search{min-width:auto;border:none;background:none;padding:6px}
+ .league-header #search span,.league-header #search kbd{display:none}
+ .league-header .brand img{width:36px}
+ .league-header .brand svg{width:62px}
+}
+@media(min-width:709px) and (max-width:900px){
+ .league-header nav{gap:0;justify-content:space-between}
+ .league-header nav a{font-size:.875rem}
+}
+@media(min-width:709px) and (max-width:760px){
+ .league-header nav a{font-size:.83rem}
+ .league-header nav .tnc-tab img{width:20px}
+}
+@media(max-width:900px){
+ .career-honors{align-items:flex-start;flex-direction:column;gap:12px}
+ .career-honors .title-list b{min-width:205px}
+}
+@media(max-width:560px){
+ .career-honors{padding-block:16px 0}
+ .career-honors .title-list{display:grid;gap:6px}
+ .career-honors .title-list>div{padding-left:30px}
+ .career-honors .title-list b{gap:8px}
+ .career-honors .title-list img{width:22px}
+}

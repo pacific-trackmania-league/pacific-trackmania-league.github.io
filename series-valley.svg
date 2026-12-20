@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 100" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1">
+   <stop stop-color="#cc713b"/>
+   <stop offset=".53" stop-color="#ffb953"/>
+   <stop offset="1" stop-color="#fff0af"/>
+  </linearGradient>
+  <g id="cypress">
+   <path fill="#163e31" d="M-1 2v-4C-13-4-4-43 0-55 5-43 11-6 2-2v4z"/>
+   <path fill="#557533" d="M-1-7q-6-9 1-48 4 21-1 48"/>
+  </g>
+  <g id="tree">
+   <path fill="#123b27" d="M-1 0v-6a8 8 0 0 1-9-7q0-5 5-6 6-7 11 1c9 3 5 12-4 12v6z"/>
+   <path fill="#497633" d="M-9-10q-4-6 4-9 6-7 11 1-6-1-7 3-7 0-8 5"/>
+   <path fill="#d3ac42" d="M-9-14q3-9 11-7-5 1-6 5z"/>
+  </g>
+  <g id="orchard">
+   <use xlink:href="#tree" transform="translate(0 0) scale(.43)"/>
+   <use xlink:href="#tree" transform="translate(12 2) scale(.5)"/>
+   <use xlink:href="#tree" transform="translate(26 5) scale(.62)"/>
+   <use xlink:href="#tree" transform="translate(43 9) scale(.72)"/>
+   <use xlink:href="#tree" transform="translate(63 14) scale(.88)"/>
+   <use xlink:href="#tree" transform="translate(87 20) scale(1.06)"/>
+   <use xlink:href="#tree" transform="translate(115 27) scale(1.25)"/>
+   <use xlink:href="#tree" transform="translate(147 36) scale(1.5)"/>
+  </g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1200v58H0z"/>
+ <circle fill="#fff7c2" cx="906" cy="35" r="28"/>
+ <path fill="#fff1b1" opacity=".54" d="M0 19l74-5 25 2 64-1 42 4zm260-2 62-9 57 3 50-5 89 6-160 1zm470 3 95-6 24 2 75-1-41 4zm246-6 123-8 101 7z"/>
+ <path fill="#a67041" d="M0 26l39 5 46-7 18 2 56-6 52 11 50-5 45 10 38-7 26 4 35-7 33 7 71-4 131 4 70-9 40 10 23-5 46 6 39-7 21 5 31-4 25 2 29-12 71 12 50-12 19 6 96-7v48H0z"/>
+ <path fill="#635d36" d="M0 31q55-8 122 5 45-13 112 4 55-2 103 7 84-23 158-9t137-2q59-14 163 2 59-7 93 2 46 3 99-8 74-14 103 0 67-9 110-6v36H0z"/>
+ <path fill="#e7a33b" d="M0 38q63-11 176 6 143 13 224 8 71-24 230-6t258 0q125-25 187-6 77-10 125 2v58H0z"/>
+ <path fill="#b06622" d="M0 41q60-8 181 3 61 10 142 11-140-2-170-8L0 44zm628 9q247 1 322-12-122 25-242 24zm335-10q102-13 164 12-57-7-164-12"/>
+ <path fill="#fbd06a" d="M0 58q75-20 239-4t312-1q45-11 146-1t186-1q74-18 161-7t156-3v59H0z"/>
+ <path fill="#a6742b" d="M0 68q92-41 236 2t246 3q52-13 144 1 58 10 187-11 96-19 159-10 113 7 228-4v51H0z"/>
+ <path fill="#ffe07c" d="M0 83q145-48 316-13t341 14l269-31q37-11 124 1t150-5v51H0z"/>
+ <path fill="#7d6928" d="M30 100q137-40 271-37-154 6-214 37zm92 0q65-28 182-37-123 15-144 37zm75 0q46-29 112-36-54 9-81 36zm60 0q19-25 56-36-26 14-25 36zm58 0q-17-19 2-35 1 22 34 35zm75 0q-56-21-68-35 31 20 112 35zm71 0L329 65l211 35z"/>
+ <path fill="#2c542b" d="M0 65q81-10 166-2l-28 6L0 84zm369 4q226 27 377-6l27 6q-72 17-161 31H550zm460-10q41-17 99-11l-38 6zm18 4 76-10L773 100H653zm-22 37 105-47L866 100zm75 0 34-47 26 47zm71 0-30-47 84 47zm62 0-82-47 155 47zm97 0L973 53l227 30v17zm70-23-156-24 156 7z"/>
+ <path fill="#123e2c" d="m655 100 177-38-96 38zm180 0 93-47-78 47zm81 0 18-47 3 47zm74 0-49-47 65 47zm70 0-109-47 134 47zm77 0L972 53l78 14 150 33z"/>
+ <g fill="#233d2b">
+  <path d="M168 57V46l17-8h31l12 8v12zm105 5V47l9-5h20l10 6v12zm-141 0V51l7-3h13l6 3v11z"/>
+  <path d="M229 64l6-38h3l-5 38zm26 0-4-38h3l6 38zm-14 0 2-38h3l-1 38z"/>
+  <path stroke="#233d2b" stroke-width="1.8" d="m233 32 24 16h-25l24-16zm-2 16 26 15m0-15-26 15"/>
+  <path d="M228 13h33v16l-9 6h-15l-9-6zm-4 0 20-9 21 9z"/>
+ </g>
+ <path fill="#ec9842" d="M170 57v-9l15-7 14 7v9h-8v-7h-11v7zm104 3V49l8-5 9 5v11h-5v-7h-7v7zm-44-45h22v13h-22z"/>
+ <path fill="#8d492d" d="M230 15h15v13h-15zm15 0h3v13h-3z"/>
+ <path fill="#fff0ae" d="M248 15h3v13h-3zm-23-2 19-9 10 8-12-6z"/>
+ <path fill="#173824" d="M0 57q123-5 180 0l144 5-139 2L0 74z"/>
+ <use xlink:href="#cypress" transform="translate(119 61) scale(.8)"/>
+ <use xlink:href="#cypress" transform="translate(151 61) scale(.47)"/>
+ <use xlink:href="#cypress" transform="translate(207 60) scale(.74)"/>
+ <use xlink:href="#cypress" transform="translate(265 62) scale(.46)"/>
+ <use xlink:href="#cypress" transform="translate(328 63) scale(.78)"/>
+ <use xlink:href="#cypress" transform="translate(338 63) scale(.57)"/>
+ <use xlink:href="#cypress" transform="translate(835 55) scale(.6)"/>
+ <use xlink:href="#cypress" transform="translate(971 54) scale(.72)"/>
+ <use xlink:href="#cypress" transform="translate(982 54) scale(.85)"/>
+ <use xlink:href="#cypress" transform="translate(995 54) scale(.51)"/>
+ <use xlink:href="#orchard" transform="translate(1043 55) scale(1.2 .7)"/>
+ <use xlink:href="#orchard" transform="translate(990 56) scale(1.4 .98)"/>
+ <use xlink:href="#orchard" transform="translate(960 60) scale(1.19 1.15)"/>
+ <use xlink:href="#orchard" transform="translate(942 64) scale(.76 1.2)"/>
+ <use xlink:href="#orchard" transform="translate(884 58) scale(-1.7 .9)"/>
+ <use xlink:href="#orchard" transform="translate(104 74) scale(-1 1.1)"/>
+ <path fill="#0b3724" d="m-2 100 34-9 92-14 37 1L31 100zm238 0q117-30 235-21l131 21zm383 0 156-15 33 1-63 14zm347 0 234-14v14z"/>
+</svg>

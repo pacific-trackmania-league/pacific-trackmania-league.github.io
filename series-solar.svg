@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%">
+ <defs>
+  <linearGradient id="dusk" x2="0" y2="1">
+   <stop stop-color="#472570"/><stop offset=".23" stop-color="#bc3660"/><stop offset=".53" stop-color="#ff7943"/><stop offset=".72" stop-color="#ffb64b"/><stop offset="1" stop-color="#d54a53"/>
+  </linearGradient>
+  <radialGradient id="glow" cx=".2" cy=".48" r=".37" gradientTransform="translate(0 -0.4) scale(1 1.85)">
+   <stop stop-color="#ffda64"/><stop offset="1" stop-color="#ff592e" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="sun" x2="0" y2="1">
+   <stop stop-color="#ffffc3"/><stop offset=".6" stop-color="#ffe962"/><stop offset="1" stop-color="#ffa03d"/>
+  </linearGradient>
+  <linearGradient id="water" x2="0" y2="1">
+   <stop stop-color="#ef6561"/><stop offset="1" stop-color="#432455"/>
+  </linearGradient>
+  <linearGradient id="city" x2="0" y2="1">
+   <stop stop-color="#41204e"/><stop offset="1" stop-color="#211536"/>
+  </linearGradient>
+  <clipPath id="halo"><circle cy="76" r="55"/></clipPath>
+  <pattern id="windows" width="9" height="12" patternUnits="userSpaceOnUse">
+   <path fill="#ffb867" opacity=".8" d="M1 0h3v1.5H1ZM6 4h2v1.5H6ZM1 8h7v1.5H1Z"/>
+  </pattern>
+  <g id="fern">
+   <path d="M0 0Q-19-15-42 1L-39-3-47 0-42-5-52-2C-39-12-12-19 0 0Z"/>
+   <path d="M-4-3Q-18-10-36-4" fill="none" stroke="#fa7f55" stroke-width=".65" stroke-opacity=".4"/>
+  </g>
+  <g id="palm" fill="#251332">
+   <path d="M-11 141Q-18 64-1 0H1Q-10 67-3 141Z"/>
+   <use xlink:href="#fern" transform="rotate(19) scale(.83 .9)"/>
+   <use xlink:href="#fern" transform="rotate(-20) scale(.85 1.05)"/>
+   <use xlink:href="#fern" transform="rotate(-55) scale(.72 .9)"/>
+   <use xlink:href="#fern" transform="rotate(45) scale(.66 .8)"/>
+   <use xlink:href="#fern" transform="scale(-1 1) rotate(4) scale(.93)"/>
+   <use xlink:href="#fern" transform="scale(-1 1) rotate(-31) scale(.88 .88)"/>
+   <use xlink:href="#fern" transform="scale(-1 1) rotate(-63) scale(.7 .75)"/>
+   <use xlink:href="#fern" transform="scale(-1 1) rotate(34) scale(.65 .72)"/>
+   <path d="M-3-2Q0-19-11-24Q3-25 2-4L7 11 3 9 1 17-3 11-5 16Z"/>
+  </g>
+ </defs>
+ <svg width="100%" height="100%" viewBox="0 0 1200 160" preserveAspectRatio="none">
+  <path fill="url(#dusk)" d="M0 0H1200V160H0Z"/>
+  <path fill="url(#glow)" d="M0 0H1200V160H0Z"/>
+  <path fill="#ffbd78" opacity=".33" d="M0 31 157 28 174 30 277 31 0 35ZM317 47 413 44 503 44 547 46 572 46ZM789 31 898 25 1172 27 1149 29ZM854 59 962 54 1009 55 1045 58 1200 57V61Z"/>
+  <path fill="#ffb668" d="M89 69 201 68 218 71 77 71ZM640 55 798 52 816 55ZM1010 42 1150 39 1091 43Z"/>
+  <path fill="#ffc88d" opacity=".4" d="M207 55 69 0H102ZM232 55 181 0H199ZM236 39 246 0H261ZM273 50 355 0H394ZM282 70 472 0H549Z"/>
+ </svg>
+ <svg x="4%" width="32%" height="100%" viewBox="-70 0 140 160" preserveAspectRatio="xMidYMid meet" overflow="visible">
+  <g clip-path="url(#halo)">
+   <path fill="url(#sun)" d="M-55 20H55V61H-55ZM-55 63H55V71H-55ZM-55 74H55V80H-55ZM-55 84H55V89H-55ZM-55 94H55V98H-55ZM-55 104H55V107H-55Z"/>
+  </g>
+  <path stroke="#fff5a2" stroke-width="1.5" fill="none" d="M-105 58H-31M29 79H86M-84 94H-29"/>
+ </svg>
+ <svg width="100%" height="100%" viewBox="0 0 1200 160" preserveAspectRatio="none">
+  <path fill="#c34d5a" d="M0 87 65 90 128 73 162 87 186 94 197 95 246 105 282 94 306 92 333 84 370 72 406 81 468 91 514 65 629 78 689 55 702 59 740 47 770 61 839 43 863 47 920 36 981 62 1020 51 1073 69 1152 35 1200 30V160H0Z"/>
+  <path fill="#822e56" d="M0 56 81 76 164 93 205 108 245 110 297 104 346 93 382 97 438 74 564 88 649 57 679 76 757 64 783 79 821 74 892 59 921 76 987 65 1045 88 1114 73 1200 61V160H0Z"/>
+  <path fill="url(#water)" d="M0 108H774V160H0Z"/>
+  <path stroke="#fff2a5" stroke-width="1.7" opacity=".78" d="M191 110H296M210 114H269M193 117H226M241 118H280M213 122H259M179 127H222M235 127H269M227 132H249M180 139H233M250 141H285M218 148H264M228 155H238"/>
+  <path fill="#ffbc78" opacity=".66" d="M119 112H202L146 114ZM280 115H383L307 118ZM273 128H388L311 130ZM153 133H206L186 135ZM269 138H399L299 141ZM160 145H200L170 147Z"/>
+  <path fill="#4a2151" d="M0 93H63V85H76V103H98V99H118V105H145V111H187L214 116H0ZM337 118 354 109H371V94H381V92H395V98H428V83H497V91H546V90H566V79H659V84H689V78H701V63H720V92H772V71H796V60H814V74H831V87H840V57H864V96H893V81H908V72H924V90H975V67H995V95H1024V51H1055V88H1079V73H1104V82H1137V43H1162V70H1200V160H390Z"/>
+  <path fill="#211536" d="M0 93 95 105 136 119 178 123 220 132 257 160H0ZM296 160 320 142 367 135 380 130 406 129 446 118 580 101 654 111 740 86 787 113 934 106 1031 91 1109 93 1200 81V160Z"/>
+ </svg>
+ <svg x="4%" width="32%" height="100%" viewBox="-92 0 184 160" preserveAspectRatio="xMidYMax meet" overflow="visible">
+  <use xlink:href="#palm" transform="translate(-82 44) scale(.89)"/>
+  <use xlink:href="#palm" transform="translate(-126 77) scale(-.55 .65)"/>
+  <use xlink:href="#palm" transform="translate(84 80) scale(-.62 .7)"/>
+  <use xlink:href="#palm" transform="translate(116 53) scale(.83 .85)"/>
+ </svg>
+ <svg x="64%" width="32%" height="100%" viewBox="-100 0 200 160" preserveAspectRatio="xMidYMax meet" overflow="visible">
+  <path fill="url(#city)" d="M-200 140V91H-178V64H-160V75H-151V91H-130V81H-121V46H-107V66H-99V88H-90V50H-76V41H-62V78H-52V34H-47V30H-38V9H-36V29L-27 35-21 48V65H-14V55H1V80H8V37H11V31H15V21H27V31H31V37H34V76H54V62H65V42H89V85H99V79H116V48H134V87H164V66H179V100H200V145H-200Z"/>
+  <path fill="#cf5262" d="M-52 34H-47V87H-52ZM8 37H12V86H8ZM65 42H70V85H65ZM-90 50H-86V93H-90Z"/>
+  <path fill="url(#windows)" d="M-179 73H-161V104H-179ZM-121 53H-109V95H-121ZM-82 55H-67V86H-82ZM-43 41H-26V76H-43ZM13 39H29V96H13ZM75 46H87V97H75ZM118 53H132V89H118ZM-11 60H-3V86H-11Z"/>
+  <path fill="#211536" d="M-160 130V92H-135V82H-112V100H-88V73H-72V91H-65V83H-57V74H-42V78H-34V99H-23V89H-8V79H12V88H24V81H41V51H53V85H71V96H94V80H108V61H130V100H160V160H-160Z"/>
+  <use xlink:href="#palm" transform="translate(-135 34) scale(-1.1 1.06)"/>
+  <use xlink:href="#palm" transform="translate(108 33) scale(.95 1)"/>
+  <use xlink:href="#palm" transform="translate(147 76) scale(-.69 .61)"/>
+ </svg>
+ <svg width="100%" height="100%" viewBox="0 0 1200 160" preserveAspectRatio="none">
+  <path fill="#17122b" d="M0 126 185 154 227 160H0ZM651 160C835 139 927 119 1200 122V160Z"/>
+  <path stroke="#e5526a" d="M711 160C914 126 1024 130 1200 126M813 160C913 135 1061 142 1200 132" fill="none" stroke-width="3"/>
+  <path stroke="#ffb566" d="M865 160Q975 136 1200 135M960 160Q1079 141 1200 141" fill="none" stroke-width="1.5"/>
+ </svg>
+</svg>

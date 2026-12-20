@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96">
+<defs>
+<linearGradient id="h"><stop stop-color="#e4f5f1"/><stop offset=".7" stop-color="#e4f5f1" stop-opacity="0"/></linearGradient>
+<g id="tree"><path d="M0 0-5 13-2.5 12-8 22-4 20-11 33-6 31-13 42-3 41-3 47H2V41L12 42 6 31 10 33 4 20 8 22 3 12 5 13Z"/></g>
+<g id="grove"><use href="#tree" transform="translate(0 8) scale(.85)"/><use href="#tree" x="13"/><use href="#tree" transform="translate(24 18) scale(.65)"/><use href="#tree" transform="translate(34 11) scale(.94)"/><use href="#tree" x="49" y="4"/><use href="#tree" transform="translate(64 15) scale(.57)"/></g>
+</defs>
+<path fill="#fff" opacity=".68" d="M264 24h42q-4-3-11-3-8-9-15 0-11 0-16 3M108 42h57q-15-4-19-3-10-8-17-1-11 0-21 4M374 14h28l-8-3q-6-6-11 0z"/>
+<path fill="#b1dfd5" d="M50 86 106 55l20 4 29-14 8 2 25-15 9 4 5-2 44 24 45-13 34-13 6 3 15-6 43 30 31-16v53H50Z"/>
+<path fill="#8dcec3" d="m110 96 65-36 19-4 28-16 10-2 27-18 8-3 10-8 18 7 13 12 4-1 18 14 13 2 26 18 23-1 28 16v20Z"/>
+<path fill="#f7fffc" d="m204 51 22-13 8-2 24-16 8-3 11-8 18 7 13 12 4-1 18 14 11 4-14-2-20-8 7 9-17-10 2 7-18-18 1 14-9-8-16 15 5-11-13 4 9-9-22 14 2-3-10 3z"/>
+<path fill="#5aafa4" d="m281 23 18 18-2-7 20 13-10-12 20 8 16 1 35 23-47-4-33-13 9 9-27-22 8 4zM208 68l28-16 14-6-14 13 18-9-10 10 22-12 5-8 1 18-12 10z"/>
+<path fill="#65b8a9" d="m0 87 94-15 71-11 29 3 38 12 69-14 51-9 68-21v64H0Z"/>
+<path fill="#419d91" d="m36 96 76-21 21 1 25-4 66 12 39-3 56-10 50-16 51-8v49Z"/>
+<g fill="#388e81"><use href="#grove" transform="translate(196 68) scale(.63)"/><use href="#grove" transform="translate(250 70) scale(.52)"/><use href="#grove" transform="translate(281 55) scale(.9)"/><use href="#grove" transform="translate(340 42) scale(1.1)"/></g>
+<path fill="#277b70" d="M139 96q31-16 91-7c71 10 100-22 190-34v41Z"/>
+<g fill="#226e65"><use href="#grove" transform="translate(126 70) scale(.75)"/><use href="#grove" transform="translate(174 58) scale(.95)"/><use href="#grove" transform="translate(292 74) scale(.6)"/><use href="#grove" transform="translate(320 55) scale(.97)"/><use href="#grove" transform="translate(369 25) scale(1.5)"/></g>
+<g fill="#18594f"><use href="#tree" transform="translate(364 42) scale(1.3)"/><use href="#tree" transform="translate(395 9) scale(2.18)"/><use href="#tree" transform="translate(416 27) scale(1.8)"/></g>
+<path fill="url(#h)" d="M0 0h420v96H0z"/></svg>
