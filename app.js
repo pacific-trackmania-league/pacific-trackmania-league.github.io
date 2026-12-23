@@ -272,7 +272,10 @@ function transfers(){
 }
 const stats=items=>`<dl class="stats">${items.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`
 const tabRow=tabs=>`<div class="tabs">${tabs.map(([key,name])=>`<button class="${(filter.tab||tabs[0][0])===key?'active':''}" aria-pressed="${(filter.tab||tabs[0][0])===key}" data-tab="${key}">${name}</button>`).join('')}</div>`
-const skinTeams=new Set(['evergreen','orcas'])
+const skinTeams=new Set([
+ 'evergreen','orcas','summit','redline','cobras','timber','vortex','frost',
+ 'solstice','breakers','monarchs','redwoods','sidewinders','lightning','snakes'
+])
 const skinViews=[['side','Side view'],['top','Top view'],['angle','Three-quarter view']]
 function livery(c){
  const original=c.id==='skyscrapers'
