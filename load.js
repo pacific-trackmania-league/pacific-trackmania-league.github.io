@@ -2,7 +2,7 @@
  const r=await fetch('https://pacific-trackmania-league-sim.bluishbud128.chatgpt.site/public-results.json',{credentials:'omit',cache:'no-store'})
  if(!r.ok)throw Error()
  globalThis.PTL_RESULTS=await r.json()
- for(const src of ['league.js', 'marks.js', 'rivalries.js', 'panoramas.js', 'finals.js', 'our-league.js', 'nationals.js', 'app.js']){
+ for(const src of ['league.js', 'marks.js', 'rivalries.js', 'panoramas.js', 'finals.js', 'our-league.js', 'nationals.js', 'app.js?v=720ba0945e']){
    await new Promise((resolve,reject)=>{
     const script=document.createElement('script')
     script.src=src

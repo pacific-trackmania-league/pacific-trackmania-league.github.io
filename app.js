@@ -283,8 +283,9 @@ function livery(c){
  const photos=skinViews.map(([view,label])=>{
   const file=original?view:'skins/'+c.id+'/'+view
   const preview=original?file:file+'-thumb'
+  const version=c.id==="evergreen"?"?v=3":""
   const title=c.name+(original?(view==='angle'?' #36':' #32'):'')+' · '+label
-  return `<button type="button" data-image="${file}.webp" aria-label="Enlarge ${title}"><img src="${preview}.webp" alt="${title}" decoding="async" style="aspect-ratio:32/19"></button>`
+  return `<button type="button" data-image="${file}.webp${version}" aria-label="Enlarge ${title}"><img src="${preview}.webp${version}" alt="${title}" decoding="async" style="aspect-ratio:32/19"></button>`
  })
  const credit=original?'':`<p class="note"><a class="league-link" href="https://sketchfab.com/3d-models/trackmania-2020-carsport-c8b80bfc1ed1427eb37f3eba8d1ecfbf">3D model</a> by amogusstrikesback2 · <a class="league-link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Adapted with the ${c.name} livery and studio lighting.</p>`
  return `<div class="livery"><h2>${c.name} team skin</h2><div class="gallery">${photos.join('')}</div>${credit}</div>`
