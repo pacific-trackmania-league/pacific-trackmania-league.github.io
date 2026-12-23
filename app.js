@@ -272,9 +272,19 @@ function transfers(){
 }
 const stats=items=>`<dl class="stats">${items.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`
 const tabRow=tabs=>`<div class="tabs">${tabs.map(([key,name])=>`<button class="${(filter.tab||tabs[0][0])===key?'active':''}" aria-pressed="${(filter.tab||tabs[0][0])===key}" data-tab="${key}">${name}</button>`).join('')}</div>`
-const photos=[['side','Side view','32'],['top','Top view','32'],['angle','Three-quarter view','36']]
-function livery(){
- return `<div class="livery"><h2>Skyscrapers team skin</h2><div class="gallery">${photos.map(([name,alt,no])=>`<button data-image="${name}" aria-label="Enlarge ${alt.toLowerCase()} of car ${no}"><img src="${name}.webp" alt="Skyscrapers #${no} · ${alt}"></button>`).join('')}</div></div>`
+const skinTeams=new Set(['evergreen','orcas'])
+const skinViews=[['side','Side view'],['top','Top view'],['angle','Three-quarter view']]
+function livery(c){
+ const original=c.id==='skyscrapers'
+ if(!original&&!skinTeams.has(c.id))return ''
+ const photos=skinViews.map(([view,label])=>{
+  const file=original?view:'skins/'+c.id+'/'+view
+  const preview=original?file:file+'-thumb'
+  const title=c.name+(original?(view==='angle'?' #36':' #32'):'')+' · '+label
+  return `<button type="button" data-image="${file}.webp" aria-label="Enlarge ${title}"><img src="${preview}.webp" alt="${title}" decoding="async" style="aspect-ratio:32/19"></button>`
+ })
+ const credit=original?'':`<p class="note"><a class="league-link" href="https://sketchfab.com/3d-models/trackmania-2020-carsport-c8b80bfc1ed1427eb37f3eba8d1ecfbf">3D model</a> by amogusstrikesback2 · <a class="league-link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Adapted with the ${c.name} livery and studio lighting.</p>`
+ return `<div class="livery"><h2>${c.name} team skin</h2><div class="gallery">${photos.join('')}</div>${credit}</div>`
 }
 function titleHistory(wins){
  if(!wins.length)return ''
@@ -309,7 +319,7 @@ function teamProfile(c){
  filter.tab==='history'?'<div class="panel">'+table(['Season','Rank','W–L','Pts','Playoffs','Roster'],history,'record-table history-table')+'</div>':
  filter.tab==='matches'?matchList(regularGames().filter(m=>m.teams.includes(n)).sort((a,b)=>!seedsSet(season)?a.id-b.id:b.id-a.id)):
  filter.tab==='changes'?list.length?'<div class="panel">'+movesTable(list)+'</div>':'<div class="empty">No driver or coaching changes for '+season.label+'.</div>':
- '<div class="panel roster-panel">'+coachLine(c)+driverTable(roster,true)+'</div><p class="note"><span class="captain-mark">C</span> Team captain · Driver records include playoffs. The team record covers the regular season.</p>'+(n===8?livery():'')
+ '<div class="panel roster-panel">'+coachLine(c)+driverTable(roster,true)+'</div><p class="note"><span class="captain-mark">C</span> Team captain · Driver records include playoffs. The team record covers the regular season.</p>'+livery(c)
  return toolsBar(`<a class="crumb" ${href('teams')}>Teams</a> <span class="slash">/</span> ${c.name}`)+`
  <div class="profile panel"><div class="identity">${teamMark(c.id)}<div><h2>${c.city}</h2><p>${c.conf} Conference</p>${filter.tab&&filter.tab!=='roster'?coachLine(c):''}${lineageLink}</div></div>
  ${isPreseason(season)?stats([['Season','Upcoming'],['Matches','22'],['First match',fmt(season.games.find(m=>m.teams.includes(n)).date)]]):stats([['Rank','#'+e.rank],['Record',e.w+'–'+e.l],['Points',e.pts],['Playoffs',placement(season,n)]])}</div>
@@ -562,8 +572,12 @@ document.addEventListener('click',e=>{
    document.querySelector('.tabs .active')?.focus({preventScroll:true})
   }
   if(d.image){
-   const [file,title,no]=photos.find(([name])=>name===d.image)
-   show(`<h2 id="modal-title">Skyscrapers #${no} · ${title}</h2><img src="${file}.webp" alt="${title} of Skyscrapers car ${no}">`,'photo-dialog')
+   const photo=new Image()
+   photo.alt=b.querySelector('img').alt
+   photo.src=d.image
+   show('<h2 id="modal-title"></h2>','photo-dialog')
+   modal.querySelector('h2').textContent=photo.alt
+   modal.append(photo)
   }
   return
  }
